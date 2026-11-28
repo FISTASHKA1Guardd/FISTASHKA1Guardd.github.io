@@ -1,0 +1,362 @@
+/* Цветовые переменные */
+:root {
+    --ink: #121A3A;
+    --ink-light: #1d2954;
+    --menthol: #B2F2D8;
+    --menthol-dark: #80d4b2;
+    --text-main: #E2E8F0;
+    --text-muted: #94A3B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--ink);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Навигация */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(18, 26, 58, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(178, 242, 216, 0.1);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--menthol);
+}
+
+.nav-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--menthol);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--menthol);
+}
+
+/* Главный экран */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 10;
+}
+
+.hero-logo {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(178, 242, 216, 0.3));
+}
+
+.hero h1 {
+    font-size: 4rem;
+    color: var(--menthol);
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(178, 242, 216, 0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-menthol {
+    background-color: var(--menthol);
+    color: var(--ink);
+    box-shadow: 0 0 20px rgba(178, 242, 216, 0.4);
+}
+
+.btn-menthol:hover {
+    background-color: var(--menthol-dark);
+    box-shadow: 0 0 30px rgba(178, 242, 216, 0.8);
+    transform: translateY(-3px);
+}
+
+/* Фоновые фигуры */
+.bg-shapes {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+}
+
+.shape-1 {
+    width: 400px; height: 400px;
+    background: var(--menthol);
+    top: 10%; left: -10%;
+    animation: float 10s infinite alternate;
+}
+
+.shape-2 {
+    width: 300px; height: 300px;
+    background: #4a6ee0;
+    bottom: 10%; right: -5%;
+    animation: float 8s infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* Общие секции */
+.container {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--menthol);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* Сетка релизов */
+.releases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.release-card {
+    background: var(--ink-light);
+    border: 1px solid rgba(178, 242, 216, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.release-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--menthol);
+}
+
+.release-card h3 {
+    color: var(--menthol);
+    margin-bottom: 10px;
+}
+
+.release-date {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.download-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dl-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(178, 242, 216, 0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: background 0.3s;
+}
+
+.dl-btn:hover {
+    background: var(--menthol);
+    color: var(--ink);
+}
+
+/* Соглашение */
+.terms-box {
+    background: var(--ink-light);
+    border-radius: 15px;
+    padding: 40px;
+    border: 1px solid rgba(178, 242, 216, 0.1);
+}
+
+.terms-content {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+.terms-content p {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.terms-content strong {
+    color: var(--menthol);
+}
+
+/* Скроллбар для текста */
+.terms-content::-webkit-scrollbar {
+    width: 8px;
+}
+.terms-content::-webkit-scrollbar-track {
+    background: var(--ink);
+}
+.terms-content::-webkit-scrollbar-thumb {
+    background: var(--menthol);
+    border-radius: 4px;
+}
+
+/* Обратная связь */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.social-card {
+    background: var(--ink-light);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    border: 1px solid rgba(178, 242, 216, 0.1);
+    transition: all 0.3s;
+}
+
+.social-card:hover {
+    background: var(--menthol);
+    color: var(--ink);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(178, 242, 216, 0.2);
+}
+
+.social-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.social-card h3 {
+    margin-bottom: 5px;
+}
+
+.social-card p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Футер */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(178, 242, 216, 0.1);
+    color: var(--text-muted);
+}
+
+/* Анимации появления при скролле */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Анимация парения логотипа */
+.floating {
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* В реальном проекте лучше сделать бургер-меню */
+    .hero h1 { font-size: 2.5rem; }
+    .terms-box { padding: 20px; }
+}
